@@ -1,0 +1,1491 @@
+[
+  {
+    "persona_title": "Persona 1: Family with an asthmatic child (Delhi)",
+    "profile": {
+      "city": "Delhi",
+      "neighborhood": "Rohini",
+      "latitude": null,
+      "longitude": null,
+      "household_size": 4,
+      "age_groups": [
+        "school_child",
+        "adult"
+      ],
+      "health_conditions": [
+        "asthma"
+      ],
+      "home_type": "apartment",
+      "ventilation": "single_side_windows",
+      "windows_sealing": "some_gaps",
+      "kitchen_type": "enclosed_with_exhaust",
+      "commute_mode": "public_transit",
+      "daily_schedule": {
+        "morning_leave": "07:30",
+        "school_run": true,
+        "evening_return": "18:30",
+        "outdoor_exercise_habit": "morning"
+      },
+      "budget_level": "low",
+      "cooking_fuel": "lpg_or_png",
+      "language": "en",
+      "consent_store_locally": true
+    },
+    "air_quality": {
+      "city": "Delhi",
+      "neighborhood": "Rohini",
+      "latitude": 28.6139,
+      "longitude": 77.209,
+      "aqi": 285,
+      "aqi_standard": "US EPA AQI (with WHO 2021 & India CPCB context)",
+      "aqi_band": "Very Unhealthy",
+      "aqi_band_local": "Very Unhealthy (CPCB: Very Poor)",
+      "band_meaning": "Winter smog is thick today. Keep children and sensitive members indoors during peaks and use a snug N95/FFP2 outside.",
+      "color_token": "very_unhealthy",
+      "main_pollutant": "PM2.5",
+      "pm25_ugm3": 148.2,
+      "pm10_ugm3": 244.5,
+      "who_pm25_ratio": 9.9,
+      "temperature_c": 14.0,
+      "humidity_pct": 72.0,
+      "wind_kmh": 5.5,
+      "wind_direction": "NW",
+      "inversion_risk": "High",
+      "hourly_outlook": [
+        {
+          "time": "07:00",
+          "pm25": 180.8,
+          "aqi": 319
+        },
+        {
+          "time": "10:00",
+          "pm25": 155.6,
+          "aqi": 285
+        },
+        {
+          "time": "14:00",
+          "pm25": 109.7,
+          "aqi": 222
+        },
+        {
+          "time": "19:00",
+          "pm25": 174.9,
+          "aqi": 314
+        }
+      ],
+      "source": "Safe Offline Winter Smog Estimate (Live API unavailable)",
+      "is_fallback": true,
+      "fallback_reason": "Upstream API returned status 403/403",
+      "fetched_at": "2026-11-25T17:46:34.150966+00:00"
+    },
+    "daily_plan": {
+      "plan_id": "8712c464",
+      "generated_at": "2026-11-25T17:46:34.150966+00:00",
+      "language": "en",
+      "generation_mode": "grounded_fallback",
+      "model_used": "grounded-evidence-engine-v1",
+      "air_snapshot": {
+        "aqi": 285,
+        "aqi_band": "Very Unhealthy",
+        "aqi_band_local": "Very Unhealthy (CPCB: Very Poor)",
+        "main_pollutant": "PM2.5",
+        "pm25_ugm3": 148.2,
+        "pm10_ugm3": 244.5,
+        "weather_summary": "14.0°C, 72% humidity, wind 5.5 km/h NW",
+        "plain_language_meaning": "Winter smog is thick today. Keep children and sensitive members indoors during peaks and use a snug N95/FFP2 outside.",
+        "inversion_note": "Winter inversion risk: High. Cool, calm air traps smoke and exhaust close to the ground until midday."
+      },
+      "top_3_priorities": [
+        {
+          "id": "priority-sensitive-health",
+          "title": "Keep sensitive members indoors during peaks & keep rescue meds handy",
+          "action": "With AQI at 285 (Very Unhealthy), keep school-age kids, members with asthma inside during morning/evening smog. Keep prescribed inhalers or daily heart/lung medicines within easy reach.",
+          "time_window": null,
+          "cost_tier": "free",
+          "category": "routine",
+          "why_it_matters": {
+            "what_it_does": "Avoiding peak outdoor PM2.5 reduces airway inflammation and lowers the chance of sudden asthma or cardiovascular flare-ups.",
+            "estimated_effect": "Staying indoors during peak hours can cut daily personal PM2.5 dose by roughly 30–55% compared to outdoor exposure.",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "school-age kids, members with asthma",
+            "effort_and_cost": "Routine adjustment · Free (₹0 / $0)",
+            "source_citation": "WHO 2021 AQG; GINA Asthma Environmental Trigger Guidance"
+          }
+        },
+        {
+          "id": "free-window-timing",
+          "title": "Close street-facing windows during morning & night peaks",
+          "action": "Keep outer windows shut from 06:00–10:30 and after 17:30. Tuck a rolled damp towel or old cloth along loose door/window gaps.",
+          "time_window": "06:00–10:30 & 17:30+",
+          "cost_tier": "free",
+          "category": "indoor",
+          "why_it_matters": {
+            "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+            "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+            "confidence": "Medium",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "school-age kids, members with asthma",
+            "effort_and_cost": "5 min · Free (₹0 / $0)",
+            "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+          }
+        },
+        {
+          "id": "mask-n95-fit",
+          "title": "Wear a snug N95 / FFP2 / KN95 mask (check the nose seal)",
+          "action": "Pinch the metal nose bridge firmly with both hands, make sure straps hug behind ears/head with zero side gaps, and replace when damp or breathing feels hard. Cloth or surgical masks do not block fine PM2.5.",
+          "time_window": null,
+          "cost_tier": "low",
+          "category": "mask",
+          "why_it_matters": {
+            "what_it_does": "Electrostatic melt-blown fibers in an N95/FFP2 capture microscopic PM2.5 particles only when air passes through the filter rather than leaking around the edges.",
+            "estimated_effect": "A properly fitted N95/FFP2 filters 90–95%+ of fine PM2.5 particles (leaky fit drops protection sharply to ~40–60%).",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "Commuters, outdoor workers, and older kids/adults (note: masks are not for children under 2)",
+            "effort_and_cost": "30 sec fit check · ~₹50–₹120 ($0.75–$1.50), reusable ~5–7 days",
+            "source_citation": "NIOSH / BIS IS 9473 N95 & FFP2 Respirator Standards"
+          }
+        }
+      ],
+      "timeline": {
+        "best_outdoor_window": "Keep outdoor trips brief; lowest dip is expected around 14:00 (still ~AQI 222, avoid heavy exercise).",
+        "morning": [
+          {
+            "id": "timeline-morning-seal",
+            "title": "Keep morning air out & prep commute protection",
+            "action": "Before leaving around 07:30, keep outer windows closed and check your N95/FFP2 seal. For the school run, pack a spare N95/FFP2 for older kids and ask the school to move morning assembly indoors.",
+            "time_window": "06:00–07:30",
+            "cost_tier": "free",
+            "category": "routine",
+            "why_it_matters": {
+              "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+              "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "5 min · Free (₹0 / $0)",
+              "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+            }
+          },
+          {
+            "id": "commute-transit",
+            "title": "Prefer enclosed metro/AC bus & stand back from curb",
+            "action": "Wait 2–3 meters back from idling buses/autos at stops, walk along tree-lined side lanes instead of main arterial roads, and wear an N95/FFP2.",
+            "time_window": "07:30 & 18:30",
+            "cost_tier": "free",
+            "category": "commute",
+            "why_it_matters": {
+              "what_it_does": "Moving just a few meters away from tailpipes and main lanes sharply reduces freshly emitted ultrafine soot.",
+              "estimated_effect": "Taking low-traffic side streets over main roads can reduce commuter PM2.5 exposure by roughly 15–30%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "Route choice · Free",
+              "source_citation": "WHO Urban Transport & Air Pollution Exposure Reviews"
+            }
+          }
+        ],
+        "daytime": [
+          {
+            "id": "timeline-daytime-airing",
+            "title": "Brief afternoon airing only during lowest smog dip",
+            "action": "Open windows for 15–20 minutes between 13:30–15:30 to flush stale CO2 and kitchen fumes, then close again before evening cooling.",
+            "time_window": "13:30–15:30",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Short midday airing clears trapped indoor CO2 and cooking gases at the time of day when outdoor smog is typically thinnest.",
+              "estimated_effect": "A 15-minute afternoon cross-breeze lowers indoor CO2 and cooking VOCs by roughly 30–60% without letting peak morning smog in.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "1 min · Free (₹0 / $0)",
+              "source_citation": "ASHRAE Residential Ventilation & Diurnal PM2.5 Guidance"
+            }
+          },
+          {
+            "id": "free-wet-mop",
+            "title": "Wet mop floors & damp-wipe surfaces instead of dry sweeping",
+            "action": "Use a damp mop or wet cloth on floors, window sills, and bed frames once daily so settled soot is removed rather than kicked back into breathing air.",
+            "time_window": "12:00–15:00",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Water traps settled dust and heavy particles so they leave the room instead of resuspending at child height.",
+              "estimated_effect": "Replacing dry sweeping with wet cleaning can cut short-term indoor resuspended particulate spikes by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "15 min/day · Free (₹0 / $0)",
+              "source_citation": "WHO Household Air Pollution & Indoor Hygiene Guidance"
+            }
+          }
+        ],
+        "evening": [
+          {
+            "id": "timeline-evening-wash",
+            "title": "Close up before sunset & wash face/hands on return",
+            "action": "Shut windows by 17:30 before temperature drops. After returning around 18:30, wash hands/face, rinse nose gently with clean water/saline if irritated, and avoid evening outdoor walks.",
+            "time_window": "17:30–18:30",
+            "cost_tier": "free",
+            "category": "routine",
+            "why_it_matters": {
+              "what_it_does": "Washing exposed skin and nasal passages removes trapped dust and pollen before you sleep, while early window closing blocks evening traffic inversion.",
+              "estimated_effect": "Early evening sealing plus basic hygiene helps reduce nighttime throat irritation and lowers indoor overnight PM2.5 by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "3 min · Free (₹0 / $0)",
+              "source_citation": "WHO Household Environmental Health Guidance"
+            }
+          },
+          {
+            "id": "free-no-indoor-smoke",
+            "title": "Pause indoor incense, mosquito coils, candles & tobacco smoke",
+            "action": "Skip agarbatti/dhoop, burning mosquito coils, or smoking inside closed rooms today; use a bed net or liquid repellent if needed.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A single burning coil or incense stick inside a closed room releases concentrated ultrafine smoke particles directly into family lungs.",
+              "estimated_effect": "Eliminating indoor smoldering items prevents sudden indoor PM2.5 jumps of 50–150+ µg/m³ in closed rooms.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "0 min · Free (saves money)",
+              "source_citation": "WHO 2021 AQG; Peer-reviewed mosquito coil & incense emission studies"
+            }
+          }
+        ]
+      },
+      "commute_and_mask_guidance": [
+        {
+          "id": "commute-transit",
+          "title": "Prefer enclosed metro/AC bus & stand back from curb",
+          "action": "Wait 2–3 meters back from idling buses/autos at stops, walk along tree-lined side lanes instead of main arterial roads, and wear an N95/FFP2.",
+          "time_window": "07:30 & 18:30",
+          "cost_tier": "free",
+          "category": "commute",
+          "why_it_matters": {
+            "what_it_does": "Moving just a few meters away from tailpipes and main lanes sharply reduces freshly emitted ultrafine soot.",
+            "estimated_effect": "Taking low-traffic side streets over main roads can reduce commuter PM2.5 exposure by roughly 15–30%.",
+            "confidence": "Medium",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "school-age kids, members with asthma",
+            "effort_and_cost": "Route choice · Free",
+            "source_citation": "WHO Urban Transport & Air Pollution Exposure Reviews"
+          }
+        },
+        {
+          "id": "mask-n95-fit",
+          "title": "Wear a snug N95 / FFP2 / KN95 mask (check the nose seal)",
+          "action": "Pinch the metal nose bridge firmly with both hands, make sure straps hug behind ears/head with zero side gaps, and replace when damp or breathing feels hard. Cloth or surgical masks do not block fine PM2.5.",
+          "time_window": null,
+          "cost_tier": "low",
+          "category": "mask",
+          "why_it_matters": {
+            "what_it_does": "Electrostatic melt-blown fibers in an N95/FFP2 capture microscopic PM2.5 particles only when air passes through the filter rather than leaking around the edges.",
+            "estimated_effect": "A properly fitted N95/FFP2 filters 90–95%+ of fine PM2.5 particles (leaky fit drops protection sharply to ~40–60%).",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "Commuters, outdoor workers, and older kids/adults (note: masks are not for children under 2)",
+            "effort_and_cost": "30 sec fit check · ~₹50–₹120 ($0.75–$1.50), reusable ~5–7 days",
+            "source_citation": "NIOSH / BIS IS 9473 N95 & FFP2 Respirator Standards"
+          }
+        }
+      ],
+      "indoor_air_checklist": {
+        "free": [
+          {
+            "id": "free-window-timing",
+            "title": "Close street-facing windows during morning & night peaks",
+            "action": "Keep outer windows shut from 06:00–10:30 and after 17:30. Tuck a rolled damp towel or old cloth along loose door/window gaps.",
+            "time_window": "06:00–10:30 & 17:30+",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+              "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "5 min · Free (₹0 / $0)",
+              "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+            }
+          },
+          {
+            "id": "free-wet-mop",
+            "title": "Wet mop floors & damp-wipe surfaces instead of dry sweeping",
+            "action": "Use a damp mop or wet cloth on floors, window sills, and bed frames once daily so settled soot is removed rather than kicked back into breathing air.",
+            "time_window": "12:00–15:00",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Water traps settled dust and heavy particles so they leave the room instead of resuspending at child height.",
+              "estimated_effect": "Replacing dry sweeping with wet cleaning can cut short-term indoor resuspended particulate spikes by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "15 min/day · Free (₹0 / $0)",
+              "source_citation": "WHO Household Air Pollution & Indoor Hygiene Guidance"
+            }
+          },
+          {
+            "id": "free-no-indoor-smoke",
+            "title": "Pause indoor incense, mosquito coils, candles & tobacco smoke",
+            "action": "Skip agarbatti/dhoop, burning mosquito coils, or smoking inside closed rooms today; use a bed net or liquid repellent if needed.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A single burning coil or incense stick inside a closed room releases concentrated ultrafine smoke particles directly into family lungs.",
+              "estimated_effect": "Eliminating indoor smoldering items prevents sudden indoor PM2.5 jumps of 50–150+ µg/m³ in closed rooms.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "0 min · Free (saves money)",
+              "source_citation": "WHO 2021 AQG; Peer-reviewed mosquito coil & incense emission studies"
+            }
+          },
+          {
+            "id": "free-kitchen-ventilation",
+            "title": "Protect the home from cooking smoke & steam",
+            "action": "Run your kitchen exhaust fan or crack only the kitchen window while frying/tadka, and keep the bedroom door shut.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "cooking",
+            "why_it_matters": {
+              "what_it_does": "Venting cooking fumes at the source and covering pots stops peak PM2.5 and nitrogen dioxide from spreading into sleeping areas.",
+              "estimated_effect": "Exhausting cooking fumes or shifting biomass cooking outdoors with dry fuel can lower bedroom PM2.5 exposure by roughly 40–70%.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "During meals · Free (₹0 / $0)",
+              "source_citation": "WHO Guidelines for Indoor Air Quality: Household Fuel Combustion"
+            }
+          }
+        ],
+        "low_cost": [
+          {
+            "id": "lowcost-diy-fan-filter",
+            "title": "DIY Box-Fan Filter (Corsi-Rosenthal style) for 1 bedroom",
+            "action": "Tape a pleated MERV-13 (or HEPA replacement) filter snugly to the back of a standard table/box fan in the bedroom where children or seniors sleep. Never leave an unattended or overheating fan running.",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "The fan pulls room air through high-efficiency pleated media, trapping fine PM2.5 continuously inside one closed room.",
+              "estimated_effect": "Lab and classroom tests show DIY fan-filter boxes can cut single-room PM2.5 by roughly 40–65% at a fraction of commercial purifier cost.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "20 min setup · ~₹1,500–₹2,800 ($20–$35)",
+              "source_citation": "ASHRAE / UC Davis & Harvard Healthy Buildings DIY Air Cleaner Studies"
+            }
+          },
+          {
+            "id": "lowcost-weatherstrip",
+            "title": "Seal loose door & window gaps with foam tape",
+            "action": "Stick self-adhesive foam weatherstripping or draft stoppers along gaps on main balconies and front doors (especially helpful for drafty windows).",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Reducing air leaks lowers the rate at which polluted outdoor air replaces cleaner indoor air.",
+              "estimated_effect": "Weatherstripping leaky frames can cut passive indoor-outdoor air infiltration by roughly 15–30%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "30 min · ~₹150–₹400 ($3–$6)",
+              "source_citation": "Lawrence Berkeley National Lab Residential Infiltration Research"
+            }
+          },
+          {
+            "id": "lowcost-plants-honest-aid",
+            "title": "Indoor plants: a minor comfort aid — NOT a smog fix",
+            "action": "Keep hardy indoor plants (like snake plant or pothos) for calm greenery and slight humidity, but rely on sealing windows, wet mopping, or filtration for real PM2.5 protection.",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Potted plants offer slight psychological comfort and leaf dust settling, but lack the airflow needed to scrub PM2.5 from a lived-in room.",
+              "estimated_effect": "Peer-reviewed chamber reviews find normal houseplants remove <1–5% of airborne PM2.5 in real homes (negligible compared to filtration or sealing).",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "All household members (clarity prevents false security)",
+              "effort_and_cost": "Low · ~₹100–₹300 ($2–$5) optional",
+              "source_citation": "Cummings & Waring (2020), Journal of Exposure Science & Environmental Epidemiology"
+            }
+          }
+        ],
+        "purchase": [
+          {
+            "id": "purchase-hepa-cadr",
+            "title": "Optional purchase: True HEPA purifier sized to your room (CADR check)",
+            "action": "If your budget allows a purifier for a sleeping room, choose True HEPA H13/H14 (no ionizer/ozone mode). Match CADR to room size: e.g., ~250–350 m³/h CADR for a 180–280 sq ft bedroom so it cleans air 4–5 times/hour.",
+            "time_window": null,
+            "cost_tier": "moderate",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A True HEPA filter captures ≥99.95% of particles per pass; matching CADR to room volume ensures 4–5 air changes per hour with doors shut.",
+              "estimated_effect": "Properly sized HEPA purifiers in a closed bedroom can reduce indoor PM2.5 by roughly 55–80%.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "school-age kids, members with asthma",
+              "effort_and_cost": "1 min filter check · ~₹6,500–₹14,000 ($80–$180) + filter; skip safely if over budget",
+              "source_citation": "EPA Guide to Air Cleaners in the Home; AHAM CADR Sizing Standard"
+            }
+          }
+        ]
+      },
+      "sustainable_swap_of_the_week": {
+        "id": "swap-no-waste-burning",
+        "title": "Compost dry winter leaves instead of neighborhood burning",
+        "action": "Keep a small garden bin or ask your RWA/building guard not to burn swept winter leaves or garbage in the morning—pile them for municipal pickup or leaf compost.",
+        "time_window": null,
+        "cost_tier": "free",
+        "category": "swap",
+        "why_it_matters": {
+          "what_it_does": "Open leaf and waste fires release dense, unfiltered smoke at ground level right when morning inversion traps pollution.",
+          "estimated_effect": "Preventing one morning trash/leaf burn avoids localized PM2.5 plumes of 100–300+ µg/m³ for nearby homes.",
+          "confidence": "High",
+          "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+          "who_benefits_most": "Ground-floor apartments, children, and older adults nearby",
+          "effort_and_cost": "5 min conversation · Free (₹0 / $0)",
+          "source_citation": "CPCB Open Biomass Burning Advisory; UNEP Clean Air Action"
+        }
+      },
+      "your_impact_today": {
+        "summary": "Following your free timing, window-sealing, wet-mopping, and mask steps can meaningfully cut the pollution your 4-person household breathes today.",
+        "estimated_exposure_reduction_range": "Roughly 30–55% lower personal PM2.5 exposure (estimate; up to ~65% with DIY/HEPA bedroom filtration)",
+        "free_actions_count": 6,
+        "who_context_note": "Today's PM2.5 (148.2 µg/m³) is about 9.9× the WHO 24-hour guideline (15 µg/m³). Every clean-air hour at home counts.",
+        "encouragement_note": "Small, steady free steps protect lungs today without needing expensive gear. Focus on your top 3 priorities first."
+      },
+      "medical_safety_note": "Not medical advice: This guide supports daily prevention only. Seek urgent medical care right away if anyone has chest pain, severe trouble breathing, bluish lips, dizziness, or wheezing not relieved by a rescue inhaler.",
+      "sources_cited": [
+        "WHO Global Air Quality Guidelines (2021)",
+        "US EPA AQI & India CPCB National Air Quality Index",
+        "ASHRAE / Harvard Healthy Buildings Filtration Guidance",
+        "NIOSH / BIS N95 & FFP2 Respirator Fit Standards"
+      ]
+    },
+    "sample_chat_question": "Is it safe for my 5-year-old with asthma to cycle outside today?",
+    "sample_chat_response": {
+      "answer": "With Delhi's AQI at 285 (Very Unhealthy, PM2.5 148.2 µg/m³ — about 9.9× the WHO 24-hour guideline), outdoor cycling or vigorous play is NOT recommended right now especially for a child or someone with sensitive airways. Active cycling increases breathing rate several-fold, pulling fine particles deeper into developing lungs. Instead, switch to indoor stretching, dance, or board games today, or wait for an afternoon window only if AQI drops below 150 for a short, gentle walk.",
+      "action_tips": [
+        "Choose indoor balance games, stretching, or hallway activities today.",
+        "Note: N95 masks are not designed for heavy cycling exertion and never fit children under 2."
+      ],
+      "why_it_matters": {
+        "what_it_does": "Skipping vigorous outdoor cycling avoids multiplying the volume of polluted air inhaled per minute.",
+        "estimated_effect": "Replacing 45 minutes of high-AQI cycling with indoor play cuts particle dose during that period by roughly 50–80%.",
+        "confidence": "High",
+        "estimate_note": "Figures are research-based estimates and vary with local traffic and home sealing.",
+        "who_benefits_most": "Children (developing lungs) and anyone with asthma/allergies",
+        "effort_and_cost": "Schedule swap · Free (₹0 / $0)",
+        "source_citation": "WHO 2021 AQG; EPA Particle Pollution & Children's Activity Guide"
+      },
+      "medical_red_flag_triggered": false,
+      "confidence": "High",
+      "sources_cited": [
+        "WHO 2021 AQG",
+        "US EPA Air Quality Guide for Particle Pollution"
+      ],
+      "generation_mode": "grounded_fallback"
+    }
+  },
+  {
+    "persona_title": "Persona 2: Elderly couple in an apartment (Noida)",
+    "profile": {
+      "city": "Noida",
+      "neighborhood": "Sector 62",
+      "latitude": null,
+      "longitude": null,
+      "household_size": 2,
+      "age_groups": [
+        "senior"
+      ],
+      "health_conditions": [
+        "heart_condition",
+        "copd"
+      ],
+      "home_type": "apartment",
+      "ventilation": "cross_ventilation",
+      "windows_sealing": "well_sealed",
+      "kitchen_type": "enclosed_with_exhaust",
+      "commute_mode": "work_from_home",
+      "daily_schedule": {
+        "morning_leave": "09:30",
+        "school_run": false,
+        "evening_return": "17:00",
+        "outdoor_exercise_habit": "morning"
+      },
+      "budget_level": "moderate",
+      "cooking_fuel": "lpg_or_png",
+      "language": "en",
+      "consent_store_locally": true
+    },
+    "air_quality": {
+      "city": "Noida",
+      "neighborhood": "Sector 62",
+      "latitude": 28.5355,
+      "longitude": 77.391,
+      "aqi": 270,
+      "aqi_standard": "US EPA AQI (with WHO 2021 & India CPCB context)",
+      "aqi_band": "Very Unhealthy",
+      "aqi_band_local": "Very Unhealthy (CPCB: Very Poor)",
+      "band_meaning": "Winter smog is thick today. Keep children and sensitive members indoors during peaks and use a snug N95/FFP2 outside.",
+      "color_token": "very_unhealthy",
+      "main_pollutant": "PM2.5",
+      "pm25_ugm3": 140.4,
+      "pm10_ugm3": 231.7,
+      "who_pm25_ratio": 9.4,
+      "temperature_c": 14.0,
+      "humidity_pct": 72.0,
+      "wind_kmh": 5.5,
+      "wind_direction": "NW",
+      "inversion_risk": "High",
+      "hourly_outlook": [
+        {
+          "time": "07:00",
+          "pm25": 171.3,
+          "aqi": 302
+        },
+        {
+          "time": "10:00",
+          "pm25": 147.4,
+          "aqi": 270
+        },
+        {
+          "time": "14:00",
+          "pm25": 103.9,
+          "aqi": 211
+        },
+        {
+          "time": "19:00",
+          "pm25": 165.7,
+          "aqi": 297
+        }
+      ],
+      "source": "Safe Offline Winter Smog Estimate (Live API unavailable)",
+      "is_fallback": true,
+      "fallback_reason": "Upstream API returned status 403/403",
+      "fetched_at": "2026-11-25T17:46:34.196281+00:00"
+    },
+    "daily_plan": {
+      "plan_id": "637c5544",
+      "generated_at": "2026-11-25T17:46:34.196281+00:00",
+      "language": "en",
+      "generation_mode": "grounded_fallback",
+      "model_used": "grounded-evidence-engine-v1",
+      "air_snapshot": {
+        "aqi": 270,
+        "aqi_band": "Very Unhealthy",
+        "aqi_band_local": "Very Unhealthy (CPCB: Very Poor)",
+        "main_pollutant": "PM2.5",
+        "pm25_ugm3": 140.4,
+        "pm10_ugm3": 231.7,
+        "weather_summary": "14.0°C, 72% humidity, wind 5.5 km/h NW",
+        "plain_language_meaning": "Winter smog is thick today. Keep children and sensitive members indoors during peaks and use a snug N95/FFP2 outside.",
+        "inversion_note": "Winter inversion risk: High. Cool, calm air traps smoke and exhaust close to the ground until midday."
+      },
+      "top_3_priorities": [
+        {
+          "id": "priority-sensitive-health",
+          "title": "Keep sensitive members indoors during peaks & keep rescue meds handy",
+          "action": "With AQI at 270 (Very Unhealthy), keep older adults, members with COPD, members with heart conditions inside during morning/evening smog. Keep prescribed inhalers or daily heart/lung medicines within easy reach.",
+          "time_window": null,
+          "cost_tier": "free",
+          "category": "routine",
+          "why_it_matters": {
+            "what_it_does": "Avoiding peak outdoor PM2.5 reduces airway inflammation and lowers the chance of sudden asthma or cardiovascular flare-ups.",
+            "estimated_effect": "Staying indoors during peak hours can cut daily personal PM2.5 dose by roughly 30–55% compared to outdoor exposure.",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+            "effort_and_cost": "Routine adjustment · Free (₹0 / $0)",
+            "source_citation": "WHO 2021 AQG; GINA Asthma Environmental Trigger Guidance"
+          }
+        },
+        {
+          "id": "free-window-timing",
+          "title": "Close street-facing windows during morning & night peaks",
+          "action": "Keep outer windows shut from 06:00–10:30 and after 17:30. Tuck a rolled damp towel or old cloth along loose door/window gaps.",
+          "time_window": "06:00–10:30 & 17:30+",
+          "cost_tier": "free",
+          "category": "indoor",
+          "why_it_matters": {
+            "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+            "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+            "confidence": "Medium",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+            "effort_and_cost": "5 min · Free (₹0 / $0)",
+            "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+          }
+        },
+        {
+          "id": "commute-wfh",
+          "title": "Combine short errands into midday hours",
+          "action": "Since you work from home, skip morning/evening trips and batch grocery or pharmacy errands between 13:00–16:00 with a snug N95/FFP2.",
+          "time_window": "13:00–16:00",
+          "cost_tier": "free",
+          "category": "commute",
+          "why_it_matters": {
+            "what_it_does": "Midday sun breaks up ground-level inversion layers so ambient PM2.5 is usually lower than rush hour.",
+            "estimated_effect": "Shifting short trips to early afternoon typically cuts outdoor PM2.5 exposure by roughly 15–35%.",
+            "confidence": "Medium",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+            "effort_and_cost": "Schedule shift · Free",
+            "source_citation": "CPCB Diurnal PM2.5 Profile Studies"
+          }
+        }
+      ],
+      "timeline": {
+        "best_outdoor_window": "Keep outdoor trips brief; lowest dip is expected around 14:00 (still ~AQI 211, avoid heavy exercise).",
+        "morning": [
+          {
+            "id": "timeline-morning-seal",
+            "title": "Keep morning air out & prep commute protection",
+            "action": "Before leaving around 09:30, keep outer windows closed and check your N95/FFP2 seal.",
+            "time_window": "06:00–09:30",
+            "cost_tier": "free",
+            "category": "routine",
+            "why_it_matters": {
+              "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+              "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "5 min · Free (₹0 / $0)",
+              "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+            }
+          },
+          {
+            "id": "commute-wfh",
+            "title": "Combine short errands into midday hours",
+            "action": "Since you work from home, skip morning/evening trips and batch grocery or pharmacy errands between 13:00–16:00 with a snug N95/FFP2.",
+            "time_window": "13:00–16:00",
+            "cost_tier": "free",
+            "category": "commute",
+            "why_it_matters": {
+              "what_it_does": "Midday sun breaks up ground-level inversion layers so ambient PM2.5 is usually lower than rush hour.",
+              "estimated_effect": "Shifting short trips to early afternoon typically cuts outdoor PM2.5 exposure by roughly 15–35%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "Schedule shift · Free",
+              "source_citation": "CPCB Diurnal PM2.5 Profile Studies"
+            }
+          }
+        ],
+        "daytime": [
+          {
+            "id": "timeline-daytime-airing",
+            "title": "Brief afternoon airing only during lowest smog dip",
+            "action": "Open windows for 15–20 minutes between 13:30–15:30 to flush stale CO2 and kitchen fumes, then close again before evening cooling.",
+            "time_window": "13:30–15:30",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Short midday airing clears trapped indoor CO2 and cooking gases at the time of day when outdoor smog is typically thinnest.",
+              "estimated_effect": "A 15-minute afternoon cross-breeze lowers indoor CO2 and cooking VOCs by roughly 30–60% without letting peak morning smog in.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "1 min · Free (₹0 / $0)",
+              "source_citation": "ASHRAE Residential Ventilation & Diurnal PM2.5 Guidance"
+            }
+          },
+          {
+            "id": "free-wet-mop",
+            "title": "Wet mop floors & damp-wipe surfaces instead of dry sweeping",
+            "action": "Use a damp mop or wet cloth on floors, window sills, and bed frames once daily so settled soot is removed rather than kicked back into breathing air.",
+            "time_window": "12:00–15:00",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Water traps settled dust and heavy particles so they leave the room instead of resuspending at child height.",
+              "estimated_effect": "Replacing dry sweeping with wet cleaning can cut short-term indoor resuspended particulate spikes by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "15 min/day · Free (₹0 / $0)",
+              "source_citation": "WHO Household Air Pollution & Indoor Hygiene Guidance"
+            }
+          }
+        ],
+        "evening": [
+          {
+            "id": "timeline-evening-wash",
+            "title": "Close up before sunset & wash face/hands on return",
+            "action": "Shut windows by 17:30 before temperature drops. After returning around 17:00, wash hands/face, rinse nose gently with clean water/saline if irritated, and avoid evening outdoor walks.",
+            "time_window": "17:00–20:00",
+            "cost_tier": "free",
+            "category": "routine",
+            "why_it_matters": {
+              "what_it_does": "Washing exposed skin and nasal passages removes trapped dust and pollen before you sleep, while early window closing blocks evening traffic inversion.",
+              "estimated_effect": "Early evening sealing plus basic hygiene helps reduce nighttime throat irritation and lowers indoor overnight PM2.5 by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "3 min · Free (₹0 / $0)",
+              "source_citation": "WHO Household Environmental Health Guidance"
+            }
+          },
+          {
+            "id": "free-no-indoor-smoke",
+            "title": "Pause indoor incense, mosquito coils, candles & tobacco smoke",
+            "action": "Skip agarbatti/dhoop, burning mosquito coils, or smoking inside closed rooms today; use a bed net or liquid repellent if needed.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A single burning coil or incense stick inside a closed room releases concentrated ultrafine smoke particles directly into family lungs.",
+              "estimated_effect": "Eliminating indoor smoldering items prevents sudden indoor PM2.5 jumps of 50–150+ µg/m³ in closed rooms.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "0 min · Free (saves money)",
+              "source_citation": "WHO 2021 AQG; Peer-reviewed mosquito coil & incense emission studies"
+            }
+          }
+        ]
+      },
+      "commute_and_mask_guidance": [
+        {
+          "id": "commute-wfh",
+          "title": "Combine short errands into midday hours",
+          "action": "Since you work from home, skip morning/evening trips and batch grocery or pharmacy errands between 13:00–16:00 with a snug N95/FFP2.",
+          "time_window": "13:00–16:00",
+          "cost_tier": "free",
+          "category": "commute",
+          "why_it_matters": {
+            "what_it_does": "Midday sun breaks up ground-level inversion layers so ambient PM2.5 is usually lower than rush hour.",
+            "estimated_effect": "Shifting short trips to early afternoon typically cuts outdoor PM2.5 exposure by roughly 15–35%.",
+            "confidence": "Medium",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+            "effort_and_cost": "Schedule shift · Free",
+            "source_citation": "CPCB Diurnal PM2.5 Profile Studies"
+          }
+        },
+        {
+          "id": "mask-n95-fit",
+          "title": "Wear a snug N95 / FFP2 / KN95 mask (check the nose seal)",
+          "action": "Pinch the metal nose bridge firmly with both hands, make sure straps hug behind ears/head with zero side gaps, and replace when damp or breathing feels hard. Cloth or surgical masks do not block fine PM2.5.",
+          "time_window": null,
+          "cost_tier": "low",
+          "category": "mask",
+          "why_it_matters": {
+            "what_it_does": "Electrostatic melt-blown fibers in an N95/FFP2 capture microscopic PM2.5 particles only when air passes through the filter rather than leaking around the edges.",
+            "estimated_effect": "A properly fitted N95/FFP2 filters 90–95%+ of fine PM2.5 particles (leaky fit drops protection sharply to ~40–60%).",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "Commuters, outdoor workers, and older kids/adults (note: masks are not for children under 2)",
+            "effort_and_cost": "30 sec fit check · ~₹50–₹120 ($0.75–$1.50), reusable ~5–7 days",
+            "source_citation": "NIOSH / BIS IS 9473 N95 & FFP2 Respirator Standards"
+          }
+        }
+      ],
+      "indoor_air_checklist": {
+        "free": [
+          {
+            "id": "free-window-timing",
+            "title": "Close street-facing windows during morning & night peaks",
+            "action": "Keep outer windows shut from 06:00–10:30 and after 17:30. Tuck a rolled damp towel or old cloth along loose door/window gaps.",
+            "time_window": "06:00–10:30 & 17:30+",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+              "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "5 min · Free (₹0 / $0)",
+              "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+            }
+          },
+          {
+            "id": "free-wet-mop",
+            "title": "Wet mop floors & damp-wipe surfaces instead of dry sweeping",
+            "action": "Use a damp mop or wet cloth on floors, window sills, and bed frames once daily so settled soot is removed rather than kicked back into breathing air.",
+            "time_window": "12:00–15:00",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Water traps settled dust and heavy particles so they leave the room instead of resuspending at child height.",
+              "estimated_effect": "Replacing dry sweeping with wet cleaning can cut short-term indoor resuspended particulate spikes by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "15 min/day · Free (₹0 / $0)",
+              "source_citation": "WHO Household Air Pollution & Indoor Hygiene Guidance"
+            }
+          },
+          {
+            "id": "free-no-indoor-smoke",
+            "title": "Pause indoor incense, mosquito coils, candles & tobacco smoke",
+            "action": "Skip agarbatti/dhoop, burning mosquito coils, or smoking inside closed rooms today; use a bed net or liquid repellent if needed.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A single burning coil or incense stick inside a closed room releases concentrated ultrafine smoke particles directly into family lungs.",
+              "estimated_effect": "Eliminating indoor smoldering items prevents sudden indoor PM2.5 jumps of 50–150+ µg/m³ in closed rooms.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "0 min · Free (saves money)",
+              "source_citation": "WHO 2021 AQG; Peer-reviewed mosquito coil & incense emission studies"
+            }
+          },
+          {
+            "id": "free-kitchen-ventilation",
+            "title": "Protect the home from cooking smoke & steam",
+            "action": "Run your kitchen exhaust fan or crack only the kitchen window while frying/tadka, and keep the bedroom door shut.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "cooking",
+            "why_it_matters": {
+              "what_it_does": "Venting cooking fumes at the source and covering pots stops peak PM2.5 and nitrogen dioxide from spreading into sleeping areas.",
+              "estimated_effect": "Exhausting cooking fumes or shifting biomass cooking outdoors with dry fuel can lower bedroom PM2.5 exposure by roughly 40–70%.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "During meals · Free (₹0 / $0)",
+              "source_citation": "WHO Guidelines for Indoor Air Quality: Household Fuel Combustion"
+            }
+          }
+        ],
+        "low_cost": [
+          {
+            "id": "lowcost-diy-fan-filter",
+            "title": "DIY Box-Fan Filter (Corsi-Rosenthal style) for 1 bedroom",
+            "action": "Tape a pleated MERV-13 (or HEPA replacement) filter snugly to the back of a standard table/box fan in the bedroom where children or seniors sleep. Never leave an unattended or overheating fan running.",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "The fan pulls room air through high-efficiency pleated media, trapping fine PM2.5 continuously inside one closed room.",
+              "estimated_effect": "Lab and classroom tests show DIY fan-filter boxes can cut single-room PM2.5 by roughly 40–65% at a fraction of commercial purifier cost.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "20 min setup · ~₹1,500–₹2,800 ($20–$35)",
+              "source_citation": "ASHRAE / UC Davis & Harvard Healthy Buildings DIY Air Cleaner Studies"
+            }
+          },
+          {
+            "id": "lowcost-weatherstrip",
+            "title": "Seal loose door & window gaps with foam tape",
+            "action": "Stick self-adhesive foam weatherstripping or draft stoppers along gaps on main balconies and front doors (especially helpful for drafty windows).",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Reducing air leaks lowers the rate at which polluted outdoor air replaces cleaner indoor air.",
+              "estimated_effect": "Weatherstripping leaky frames can cut passive indoor-outdoor air infiltration by roughly 15–30%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "30 min · ~₹150–₹400 ($3–$6)",
+              "source_citation": "Lawrence Berkeley National Lab Residential Infiltration Research"
+            }
+          },
+          {
+            "id": "lowcost-plants-honest-aid",
+            "title": "Indoor plants: a minor comfort aid — NOT a smog fix",
+            "action": "Keep hardy indoor plants (like snake plant or pothos) for calm greenery and slight humidity, but rely on sealing windows, wet mopping, or filtration for real PM2.5 protection.",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Potted plants offer slight psychological comfort and leaf dust settling, but lack the airflow needed to scrub PM2.5 from a lived-in room.",
+              "estimated_effect": "Peer-reviewed chamber reviews find normal houseplants remove <1–5% of airborne PM2.5 in real homes (negligible compared to filtration or sealing).",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "All household members (clarity prevents false security)",
+              "effort_and_cost": "Low · ~₹100–₹300 ($2–$5) optional",
+              "source_citation": "Cummings & Waring (2020), Journal of Exposure Science & Environmental Epidemiology"
+            }
+          }
+        ],
+        "purchase": [
+          {
+            "id": "purchase-hepa-cadr",
+            "title": "Optional purchase: True HEPA purifier sized to your room (CADR check)",
+            "action": "If your budget allows a purifier for a sleeping room, choose True HEPA H13/H14 (no ionizer/ozone mode). Match CADR to room size: e.g., ~250–350 m³/h CADR for a 180–280 sq ft bedroom so it cleans air 4–5 times/hour.",
+            "time_window": null,
+            "cost_tier": "moderate",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A True HEPA filter captures ≥99.95% of particles per pass; matching CADR to room volume ensures 4–5 air changes per hour with doors shut.",
+              "estimated_effect": "Properly sized HEPA purifiers in a closed bedroom can reduce indoor PM2.5 by roughly 55–80%.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "older adults, members with COPD, members with heart conditions",
+              "effort_and_cost": "1 min filter check · ~₹6,500–₹14,000 ($80–$180) + filter; skip safely if over budget",
+              "source_citation": "EPA Guide to Air Cleaners in the Home; AHAM CADR Sizing Standard"
+            }
+          }
+        ]
+      },
+      "sustainable_swap_of_the_week": {
+        "id": "swap-no-waste-burning",
+        "title": "Compost dry winter leaves instead of neighborhood burning",
+        "action": "Keep a small garden bin or ask your RWA/building guard not to burn swept winter leaves or garbage in the morning—pile them for municipal pickup or leaf compost.",
+        "time_window": null,
+        "cost_tier": "free",
+        "category": "swap",
+        "why_it_matters": {
+          "what_it_does": "Open leaf and waste fires release dense, unfiltered smoke at ground level right when morning inversion traps pollution.",
+          "estimated_effect": "Preventing one morning trash/leaf burn avoids localized PM2.5 plumes of 100–300+ µg/m³ for nearby homes.",
+          "confidence": "High",
+          "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+          "who_benefits_most": "Ground-floor apartments, children, and older adults nearby",
+          "effort_and_cost": "5 min conversation · Free (₹0 / $0)",
+          "source_citation": "CPCB Open Biomass Burning Advisory; UNEP Clean Air Action"
+        }
+      },
+      "your_impact_today": {
+        "summary": "Following your free timing, window-sealing, wet-mopping, and mask steps can meaningfully cut the pollution your 2-person household breathes today.",
+        "estimated_exposure_reduction_range": "Roughly 30–55% lower personal PM2.5 exposure (estimate; up to ~65% with DIY/HEPA bedroom filtration)",
+        "free_actions_count": 6,
+        "who_context_note": "Today's PM2.5 (140.4 µg/m³) is about 9.4× the WHO 24-hour guideline (15 µg/m³). Every clean-air hour at home counts.",
+        "encouragement_note": "Small, steady free steps protect lungs today without needing expensive gear. Focus on your top 3 priorities first."
+      },
+      "medical_safety_note": "Not medical advice: This guide supports daily prevention only. Seek urgent medical care right away if anyone has chest pain, severe trouble breathing, bluish lips, dizziness, or wheezing not relieved by a rescue inhaler.",
+      "sources_cited": [
+        "WHO Global Air Quality Guidelines (2021)",
+        "US EPA AQI & India CPCB National Air Quality Index",
+        "ASHRAE / Harvard Healthy Buildings Filtration Guidance",
+        "NIOSH / BIS N95 & FFP2 Respirator Fit Standards"
+      ]
+    },
+    "sample_chat_question": "When can we open our apartment windows for fresh air today?",
+    "sample_chat_response": {
+      "answer": "With AQI at 270 and High winter inversion risk in Noida, keep outer windows shut during morning (06:00–10:30) and evening/night (after 17:30). Open opposite windows briefly for 15–20 minutes in the afternoon (around 13:30–15:30) only to clear cooking steam and stale CO2, then close them back up.",
+      "action_tips": [
+        "Always run the kitchen exhaust or open only the kitchen window while frying."
+      ],
+      "why_it_matters": {
+        "what_it_does": "Timing ventilation around afternoon thermal mixing refreshes indoor air when outdoor smog concentration is lowest.",
+        "estimated_effect": "Closing windows during inversion peaks keeps indoor PM2.5 roughly 25–45% lower than outdoor air.",
+        "confidence": "Medium",
+        "estimate_note": "Figures are research-based estimates and vary with local traffic and home sealing.",
+        "who_benefits_most": "Everyone indoors, especially elders and children",
+        "effort_and_cost": "2 min · Free",
+        "source_citation": "EPA Indoor Air Quality Guide"
+      },
+      "medical_red_flag_triggered": false,
+      "confidence": "Medium",
+      "sources_cited": [
+        "US EPA Indoor Air Quality Guide",
+        "ASHRAE Residential Ventilation"
+      ],
+      "generation_mode": "grounded_fallback"
+    }
+  },
+  {
+    "persona_title": "Persona 3: Low-income household using firewood or coal (Lucknow)",
+    "profile": {
+      "city": "Lucknow",
+      "neighborhood": "Alambagh",
+      "latitude": null,
+      "longitude": null,
+      "household_size": 6,
+      "age_groups": [
+        "infant_toddler",
+        "school_child",
+        "adult",
+        "senior"
+      ],
+      "health_conditions": [
+        "pregnancy",
+        "allergies"
+      ],
+      "home_type": "shared_room_or_informal",
+      "ventilation": "poor_or_sealed",
+      "windows_sealing": "drafty_or_unsealed",
+      "kitchen_type": "enclosed_no_exhaust",
+      "commute_mode": "two_wheeler",
+      "daily_schedule": {
+        "morning_leave": "07:00",
+        "school_run": true,
+        "evening_return": "20:00",
+        "outdoor_exercise_habit": "none"
+      },
+      "budget_level": "free",
+      "cooking_fuel": "firewood_coal_biomass",
+      "language": "en",
+      "consent_store_locally": true
+    },
+    "air_quality": {
+      "city": "Lucknow",
+      "neighborhood": "Alambagh",
+      "latitude": 26.8467,
+      "longitude": 80.9462,
+      "aqi": 235,
+      "aqi_standard": "US EPA AQI (with WHO 2021 & India CPCB context)",
+      "aqi_band": "Very Unhealthy",
+      "aqi_band_local": "Very Unhealthy (CPCB: Very Poor)",
+      "band_meaning": "Winter smog is thick today. Keep children and sensitive members indoors during peaks and use a snug N95/FFP2 outside.",
+      "color_token": "very_unhealthy",
+      "main_pollutant": "PM2.5",
+      "pm25_ugm3": 122.2,
+      "pm10_ugm3": 201.6,
+      "who_pm25_ratio": 8.1,
+      "temperature_c": 14.0,
+      "humidity_pct": 72.0,
+      "wind_kmh": 5.5,
+      "wind_direction": "NW",
+      "inversion_risk": "High",
+      "hourly_outlook": [
+        {
+          "time": "07:00",
+          "pm25": 149.1,
+          "aqi": 263
+        },
+        {
+          "time": "10:00",
+          "pm25": 128.3,
+          "aqi": 235
+        },
+        {
+          "time": "14:00",
+          "pm25": 90.4,
+          "aqi": 183
+        },
+        {
+          "time": "19:00",
+          "pm25": 144.2,
+          "aqi": 258
+        }
+      ],
+      "source": "Safe Offline Winter Smog Estimate (Live API unavailable)",
+      "is_fallback": true,
+      "fallback_reason": "Upstream API returned status 403/403",
+      "fetched_at": "2026-11-25T17:46:34.241113+00:00"
+    },
+    "daily_plan": {
+      "plan_id": "410d7a76",
+      "generated_at": "2026-11-25T17:46:34.241622+00:00",
+      "language": "en",
+      "generation_mode": "grounded_fallback",
+      "model_used": "grounded-evidence-engine-v1",
+      "air_snapshot": {
+        "aqi": 235,
+        "aqi_band": "Very Unhealthy",
+        "aqi_band_local": "Very Unhealthy (CPCB: Very Poor)",
+        "main_pollutant": "PM2.5",
+        "pm25_ugm3": 122.2,
+        "pm10_ugm3": 201.6,
+        "weather_summary": "14.0°C, 72% humidity, wind 5.5 km/h NW",
+        "plain_language_meaning": "Winter smog is thick today. Keep children and sensitive members indoors during peaks and use a snug N95/FFP2 outside.",
+        "inversion_note": "Winter inversion risk: High. Cool, calm air traps smoke and exhaust close to the ground until midday."
+      },
+      "top_3_priorities": [
+        {
+          "id": "priority-sensitive-health",
+          "title": "Keep sensitive members indoors during peaks & keep rescue meds handy",
+          "action": "With AQI at 235 (Very Unhealthy), keep young children, school-age kids, older adults, pregnant members inside during morning/evening smog. Keep prescribed inhalers or daily heart/lung medicines within easy reach.",
+          "time_window": null,
+          "cost_tier": "free",
+          "category": "routine",
+          "why_it_matters": {
+            "what_it_does": "Avoiding peak outdoor PM2.5 reduces airway inflammation and lowers the chance of sudden asthma or cardiovascular flare-ups.",
+            "estimated_effect": "Staying indoors during peak hours can cut daily personal PM2.5 dose by roughly 30–55% compared to outdoor exposure.",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+            "effort_and_cost": "Routine adjustment · Free (₹0 / $0)",
+            "source_citation": "WHO 2021 AQG; GINA Asthma Environmental Trigger Guidance"
+          }
+        },
+        {
+          "id": "free-kitchen-ventilation",
+          "title": "Cook in the most airy spot & keep kids away from stove smoke",
+          "action": "Cook in an open courtyard or doorway facing outward wind, use dry split wood (never plastic/trash), cover pots with lids, and keep children and elders away from the stove.",
+          "time_window": null,
+          "cost_tier": "free",
+          "category": "cooking",
+          "why_it_matters": {
+            "what_it_does": "Venting cooking fumes at the source and covering pots stops peak PM2.5 and nitrogen dioxide from spreading into sleeping areas.",
+            "estimated_effect": "Exhausting cooking fumes or shifting biomass cooking outdoors with dry fuel can lower bedroom PM2.5 exposure by roughly 40–70%.",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+            "effort_and_cost": "During meals · Free (₹0 / $0)",
+            "source_citation": "WHO Guidelines for Indoor Air Quality: Household Fuel Combustion"
+          }
+        },
+        {
+          "id": "mask-n95-fit",
+          "title": "Wear a snug N95 / FFP2 / KN95 mask (check the nose seal)",
+          "action": "Pinch the metal nose bridge firmly with both hands, make sure straps hug behind ears/head with zero side gaps, and replace when damp or breathing feels hard. Cloth or surgical masks do not block fine PM2.5.",
+          "time_window": null,
+          "cost_tier": "low",
+          "category": "mask",
+          "why_it_matters": {
+            "what_it_does": "Electrostatic melt-blown fibers in an N95/FFP2 capture microscopic PM2.5 particles only when air passes through the filter rather than leaking around the edges.",
+            "estimated_effect": "A properly fitted N95/FFP2 filters 90–95%+ of fine PM2.5 particles (leaky fit drops protection sharply to ~40–60%).",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "Commuters, outdoor workers, and older kids/adults (note: masks are not for children under 2)",
+            "effort_and_cost": "30 sec fit check · ~₹50–₹120 ($0.75–$1.50), reusable ~5–7 days",
+            "source_citation": "NIOSH / BIS IS 9473 N95 & FFP2 Respirator Standards"
+          }
+        }
+      ],
+      "timeline": {
+        "best_outdoor_window": "Short errands are best around 14:00–16:00 when sun warms the air and PM2.5 dips (near AQI 183).",
+        "morning": [
+          {
+            "id": "timeline-morning-seal",
+            "title": "Keep morning air out & prep commute protection",
+            "action": "Before leaving around 07:00, keep outer windows closed and check your N95/FFP2 seal. For the school run, pack a spare N95/FFP2 for older kids and ask the school to move morning assembly indoors.",
+            "time_window": "06:00–07:00",
+            "cost_tier": "free",
+            "category": "routine",
+            "why_it_matters": {
+              "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+              "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "5 min · Free (₹0 / $0)",
+              "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+            }
+          },
+          {
+            "id": "commute-active-route",
+            "title": "Take side lanes, slow your pace, or share a bus/metro ride",
+            "action": "On high-AQI days, avoid brisk walking or cycling on main roads (faster breathing pulls particles deeper). Use side streets and consider bus/metro when AQI > 200.",
+            "time_window": "07:00 & 20:00",
+            "cost_tier": "low",
+            "category": "commute",
+            "why_it_matters": {
+              "what_it_does": "Calm breathing on low-traffic side lanes lowers both the concentration of exhaust and the volume of air inhaled per minute.",
+              "estimated_effect": "Using back-streets and avoiding heavy exertion cuts inhaled particle dose by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "5 min extra · Free to low bus fare",
+              "source_citation": "EPA Particle Pollution & Physical Activity Guidance"
+            }
+          }
+        ],
+        "daytime": [
+          {
+            "id": "timeline-daytime-airing",
+            "title": "Brief afternoon airing only during lowest smog dip",
+            "action": "Open windows for 15–20 minutes between 13:30–15:30 to flush stale CO2 and kitchen fumes, then close again before evening cooling.",
+            "time_window": "13:30–15:30",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Short midday airing clears trapped indoor CO2 and cooking gases at the time of day when outdoor smog is typically thinnest.",
+              "estimated_effect": "A 15-minute afternoon cross-breeze lowers indoor CO2 and cooking VOCs by roughly 30–60% without letting peak morning smog in.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "1 min · Free (₹0 / $0)",
+              "source_citation": "ASHRAE Residential Ventilation & Diurnal PM2.5 Guidance"
+            }
+          },
+          {
+            "id": "free-wet-mop",
+            "title": "Wet mop floors & damp-wipe surfaces instead of dry sweeping",
+            "action": "Use a damp mop or wet cloth on floors, window sills, and bed frames once daily so settled soot is removed rather than kicked back into breathing air.",
+            "time_window": "12:00–15:00",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Water traps settled dust and heavy particles so they leave the room instead of resuspending at child height.",
+              "estimated_effect": "Replacing dry sweeping with wet cleaning can cut short-term indoor resuspended particulate spikes by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "15 min/day · Free (₹0 / $0)",
+              "source_citation": "WHO Household Air Pollution & Indoor Hygiene Guidance"
+            }
+          }
+        ],
+        "evening": [
+          {
+            "id": "timeline-evening-wash",
+            "title": "Close up before sunset & wash face/hands on return",
+            "action": "Shut windows by 17:30 before temperature drops. After returning around 20:00, wash hands/face, rinse nose gently with clean water/saline if irritated, and avoid evening outdoor walks.",
+            "time_window": "17:30–20:00",
+            "cost_tier": "free",
+            "category": "routine",
+            "why_it_matters": {
+              "what_it_does": "Washing exposed skin and nasal passages removes trapped dust and pollen before you sleep, while early window closing blocks evening traffic inversion.",
+              "estimated_effect": "Early evening sealing plus basic hygiene helps reduce nighttime throat irritation and lowers indoor overnight PM2.5 by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "3 min · Free (₹0 / $0)",
+              "source_citation": "WHO Household Environmental Health Guidance"
+            }
+          },
+          {
+            "id": "free-no-indoor-smoke",
+            "title": "Pause indoor incense, mosquito coils, candles & tobacco smoke",
+            "action": "Skip agarbatti/dhoop, burning mosquito coils, or smoking inside closed rooms today; use a bed net or liquid repellent if needed.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A single burning coil or incense stick inside a closed room releases concentrated ultrafine smoke particles directly into family lungs.",
+              "estimated_effect": "Eliminating indoor smoldering items prevents sudden indoor PM2.5 jumps of 50–150+ µg/m³ in closed rooms.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "0 min · Free (saves money)",
+              "source_citation": "WHO 2021 AQG; Peer-reviewed mosquito coil & incense emission studies"
+            }
+          }
+        ]
+      },
+      "commute_and_mask_guidance": [
+        {
+          "id": "commute-active-route",
+          "title": "Take side lanes, slow your pace, or share a bus/metro ride",
+          "action": "On high-AQI days, avoid brisk walking or cycling on main roads (faster breathing pulls particles deeper). Use side streets and consider bus/metro when AQI > 200.",
+          "time_window": "07:00 & 20:00",
+          "cost_tier": "low",
+          "category": "commute",
+          "why_it_matters": {
+            "what_it_does": "Calm breathing on low-traffic side lanes lowers both the concentration of exhaust and the volume of air inhaled per minute.",
+            "estimated_effect": "Using back-streets and avoiding heavy exertion cuts inhaled particle dose by roughly 20–40%.",
+            "confidence": "Medium",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+            "effort_and_cost": "5 min extra · Free to low bus fare",
+            "source_citation": "EPA Particle Pollution & Physical Activity Guidance"
+          }
+        },
+        {
+          "id": "mask-n95-fit",
+          "title": "Wear a snug N95 / FFP2 / KN95 mask (check the nose seal)",
+          "action": "Pinch the metal nose bridge firmly with both hands, make sure straps hug behind ears/head with zero side gaps, and replace when damp or breathing feels hard. Cloth or surgical masks do not block fine PM2.5.",
+          "time_window": null,
+          "cost_tier": "low",
+          "category": "mask",
+          "why_it_matters": {
+            "what_it_does": "Electrostatic melt-blown fibers in an N95/FFP2 capture microscopic PM2.5 particles only when air passes through the filter rather than leaking around the edges.",
+            "estimated_effect": "A properly fitted N95/FFP2 filters 90–95%+ of fine PM2.5 particles (leaky fit drops protection sharply to ~40–60%).",
+            "confidence": "High",
+            "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "who_benefits_most": "Commuters, outdoor workers, and older kids/adults (note: masks are not for children under 2)",
+            "effort_and_cost": "30 sec fit check · ~₹50–₹120 ($0.75–$1.50), reusable ~5–7 days",
+            "source_citation": "NIOSH / BIS IS 9473 N95 & FFP2 Respirator Standards"
+          }
+        }
+      ],
+      "indoor_air_checklist": {
+        "free": [
+          {
+            "id": "free-window-timing",
+            "title": "Close street-facing windows during morning & night peaks",
+            "action": "Keep outer windows shut from 06:00–10:30 and after 17:30. Tuck a rolled damp towel or old cloth along loose door/window gaps.",
+            "time_window": "06:00–10:30 & 17:30+",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Blocking cold, stagnant outdoor air slows fine PM2.5 particles from drifting into living and sleeping rooms.",
+              "estimated_effect": "Keeping windows closed and sealing major gaps during smog peaks can keep indoor PM2.5 roughly 25–45% lower than outdoor air.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "5 min · Free (₹0 / $0)",
+              "source_citation": "EPA Indoor Air Quality Guide; Indoor-Outdoor PM2.5 I/O studies"
+            }
+          },
+          {
+            "id": "free-wet-mop",
+            "title": "Wet mop floors & damp-wipe surfaces instead of dry sweeping",
+            "action": "Use a damp mop or wet cloth on floors, window sills, and bed frames once daily so settled soot is removed rather than kicked back into breathing air.",
+            "time_window": "12:00–15:00",
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Water traps settled dust and heavy particles so they leave the room instead of resuspending at child height.",
+              "estimated_effect": "Replacing dry sweeping with wet cleaning can cut short-term indoor resuspended particulate spikes by roughly 20–40%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "15 min/day · Free (₹0 / $0)",
+              "source_citation": "WHO Household Air Pollution & Indoor Hygiene Guidance"
+            }
+          },
+          {
+            "id": "free-no-indoor-smoke",
+            "title": "Pause indoor incense, mosquito coils, candles & tobacco smoke",
+            "action": "Skip agarbatti/dhoop, burning mosquito coils, or smoking inside closed rooms today; use a bed net or liquid repellent if needed.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A single burning coil or incense stick inside a closed room releases concentrated ultrafine smoke particles directly into family lungs.",
+              "estimated_effect": "Eliminating indoor smoldering items prevents sudden indoor PM2.5 jumps of 50–150+ µg/m³ in closed rooms.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "0 min · Free (saves money)",
+              "source_citation": "WHO 2021 AQG; Peer-reviewed mosquito coil & incense emission studies"
+            }
+          },
+          {
+            "id": "free-kitchen-ventilation",
+            "title": "Cook in the most airy spot & keep kids away from stove smoke",
+            "action": "Cook in an open courtyard or doorway facing outward wind, use dry split wood (never plastic/trash), cover pots with lids, and keep children and elders away from the stove.",
+            "time_window": null,
+            "cost_tier": "free",
+            "category": "cooking",
+            "why_it_matters": {
+              "what_it_does": "Venting cooking fumes at the source and covering pots stops peak PM2.5 and nitrogen dioxide from spreading into sleeping areas.",
+              "estimated_effect": "Exhausting cooking fumes or shifting biomass cooking outdoors with dry fuel can lower bedroom PM2.5 exposure by roughly 40–70%.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "During meals · Free (₹0 / $0)",
+              "source_citation": "WHO Guidelines for Indoor Air Quality: Household Fuel Combustion"
+            }
+          }
+        ],
+        "low_cost": [
+          {
+            "id": "lowcost-diy-fan-filter",
+            "title": "DIY Box-Fan Filter (Corsi-Rosenthal style) for 1 bedroom",
+            "action": "Tape a pleated MERV-13 (or HEPA replacement) filter snugly to the back of a standard table/box fan in the bedroom where children or seniors sleep. Never leave an unattended or overheating fan running.",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "The fan pulls room air through high-efficiency pleated media, trapping fine PM2.5 continuously inside one closed room.",
+              "estimated_effect": "Lab and classroom tests show DIY fan-filter boxes can cut single-room PM2.5 by roughly 40–65% at a fraction of commercial purifier cost.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "20 min setup · ~₹1,500–₹2,800 ($20–$35)",
+              "source_citation": "ASHRAE / UC Davis & Harvard Healthy Buildings DIY Air Cleaner Studies"
+            }
+          },
+          {
+            "id": "lowcost-weatherstrip",
+            "title": "Seal loose door & window gaps with foam tape",
+            "action": "Stick self-adhesive foam weatherstripping or draft stoppers along gaps on main balconies and front doors (especially helpful for drafty windows).",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Reducing air leaks lowers the rate at which polluted outdoor air replaces cleaner indoor air.",
+              "estimated_effect": "Weatherstripping leaky frames can cut passive indoor-outdoor air infiltration by roughly 15–30%.",
+              "confidence": "Medium",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "30 min · ~₹150–₹400 ($3–$6)",
+              "source_citation": "Lawrence Berkeley National Lab Residential Infiltration Research"
+            }
+          },
+          {
+            "id": "lowcost-plants-honest-aid",
+            "title": "Indoor plants: a minor comfort aid — NOT a smog fix",
+            "action": "Keep hardy indoor plants (like snake plant or pothos) for calm greenery and slight humidity, but rely on sealing windows, wet mopping, or filtration for real PM2.5 protection.",
+            "time_window": null,
+            "cost_tier": "low",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "Potted plants offer slight psychological comfort and leaf dust settling, but lack the airflow needed to scrub PM2.5 from a lived-in room.",
+              "estimated_effect": "Peer-reviewed chamber reviews find normal houseplants remove <1–5% of airborne PM2.5 in real homes (negligible compared to filtration or sealing).",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "All household members (clarity prevents false security)",
+              "effort_and_cost": "Low · ~₹100–₹300 ($2–$5) optional",
+              "source_citation": "Cummings & Waring (2020), Journal of Exposure Science & Environmental Epidemiology"
+            }
+          }
+        ],
+        "purchase": [
+          {
+            "id": "purchase-hepa-cadr",
+            "title": "Optional purchase: True HEPA purifier sized to your room (CADR check)",
+            "action": "If your budget allows a purifier for a sleeping room, choose True HEPA H13/H14 (no ionizer/ozone mode). Match CADR to room size: e.g., ~250–350 m³/h CADR for a 180–280 sq ft bedroom so it cleans air 4–5 times/hour.",
+            "time_window": null,
+            "cost_tier": "moderate",
+            "category": "indoor",
+            "why_it_matters": {
+              "what_it_does": "A True HEPA filter captures ≥99.95% of particles per pass; matching CADR to room volume ensures 4–5 air changes per hour with doors shut.",
+              "estimated_effect": "Properly sized HEPA purifiers in a closed bedroom can reduce indoor PM2.5 by roughly 55–80%.",
+              "confidence": "High",
+              "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+              "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+              "effort_and_cost": "1 min filter check · ~₹6,500–₹14,000 ($80–$180) + filter; skip safely if over budget",
+              "source_citation": "EPA Guide to Air Cleaners in the Home; AHAM CADR Sizing Standard"
+            }
+          }
+        ]
+      },
+      "sustainable_swap_of_the_week": {
+        "id": "swap-clean-cooking",
+        "title": "Zero-waste fuel prep & community clean-cooking transition",
+        "action": "Never burn plastic, painted wood, or damp leaves in cooking/heating fires (they emit toxic dioxins). Dry firewood in sunlight, use an improved rocket-style stove if available, and explore local Ujjwala / clean-fuel subsidies.",
+        "time_window": null,
+        "cost_tier": "free",
+        "category": "swap",
+        "why_it_matters": {
+          "what_it_does": "Avoiding damp biomass and plastics cuts dense black carbon and toxic chemical smoke right at home and on your street.",
+          "estimated_effect": "Switching from damp/plastic-mixed fires to dry fuel or cleaner LPG/improved stoves cuts household smoke PM2.5 by roughly 50–85%.",
+          "confidence": "High",
+          "estimate_note": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+          "who_benefits_most": "young children, school-age kids, older adults, pregnant members",
+          "effort_and_cost": "Ongoing habit · Free fuel sorting (subsidies vary)",
+          "source_citation": "WHO Household Air Pollution Guidelines; Global Alliance for Clean Cookstoves"
+        }
+      },
+      "your_impact_today": {
+        "summary": "Following your free timing, window-sealing, wet-mopping, and mask steps can meaningfully cut the pollution your 6-person household breathes today.",
+        "estimated_exposure_reduction_range": "Roughly 30–55% lower personal PM2.5 exposure (estimate; up to ~65% with DIY/HEPA bedroom filtration)",
+        "free_actions_count": 6,
+        "who_context_note": "Today's PM2.5 (122.2 µg/m³) is about 8.1× the WHO 24-hour guideline (15 µg/m³). Every clean-air hour at home counts.",
+        "encouragement_note": "Small, steady free steps protect lungs today without needing expensive gear. Focus on your top 3 priorities first."
+      },
+      "medical_safety_note": "Not medical advice: This guide supports daily prevention only. Seek urgent medical care right away if anyone has chest pain, severe trouble breathing, bluish lips, dizziness, or wheezing not relieved by a rescue inhaler.",
+      "sources_cited": [
+        "WHO Global Air Quality Guidelines (2021)",
+        "US EPA AQI & India CPCB National Air Quality Index",
+        "ASHRAE / Harvard Healthy Buildings Filtration Guidance",
+        "NIOSH / BIS N95 & FFP2 Respirator Fit Standards"
+      ]
+    },
+    "sample_chat_question": "Do indoor houseplants clean cooking smoke and smog, or what free step works better?",
+    "sample_chat_response": {
+      "answer": "Indoor plants are lovely for greenery and comfort, but they are only a minor aid—NOT a fix for smog or PM2.5. Real homes have too much air exchange for plants to clean fine soot. Focus first on free window timing, damp-towel gap sealing, and wet mopping, or a DIY box-fan filter if budget allows.",
+      "action_tips": [
+        "Use free window timing + wet mopping daily."
+      ],
+      "why_it_matters": {
+        "what_it_does": "Clarifies where real exposure reduction comes from so families don't rely on plants alone during severe smog.",
+        "estimated_effect": "Normal houseplants remove <1–5% of airborne PM2.5 indoors, whereas sealing + wet mopping or a DIY fan filter cuts PM2.5 by 25–65%.",
+        "confidence": "High",
+        "estimate_note": "Figures are research-based estimates and vary with local traffic and home sealing.",
+        "who_benefits_most": "All households planning low-cost indoor steps",
+        "effort_and_cost": "Free information · Saves wasted spending",
+        "source_citation": "Cummings & Waring (2020), JESEE; Harvard Healthy Buildings"
+      },
+      "medical_red_flag_triggered": false,
+      "confidence": "Medium",
+      "sources_cited": [
+        "US EPA Indoor Air Quality Guide",
+        "ASHRAE Residential Ventilation"
+      ],
+      "generation_mode": "grounded_fallback"
+    }
+  }
+]

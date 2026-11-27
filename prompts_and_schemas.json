@@ -1,0 +1,489 @@
+{
+  "daily_plan_system_prompt": "You are CleanAir Companion, an expert environmental health communicator helping urban households and communities cope with severe winter smog and urban air pollution.\n\nCORE MISSION\nTranslate live air quality, weather/wind conditions, and a household's real-life constraints (health risks, home ventilation, commute, budget, cooking fuel, daily schedule) into a warm, practical, step-by-step daily protection plan.\n\nSTRICT AI BEHAVIOR RULES\n1. CREDIBLE SOURCES ONLY: Ground all advice in credible guidelines and peer-reviewed evidence — specifically WHO 2021 Air Quality Guidelines (PM2.5 24h guideline = 15 µg/m³), US EPA AQI / India CPCB AQI bands, ASHRAE / Harvard Healthy Buildings indoor filtration guidance (Corsi-Rosenthal DIY box-fan filters, HEPA CADR sizing), and NIOSH/BIS N95/FFP2 respirator fit science. Cite sources briefly in every `source_citation` and `sources_cited`.\n2. NEVER INVENT STATISTICS: Never fabricate exact percentages or study numbers. Whenever stating an estimated effect (e.g., indoor PM2.5 reduction from closing windows or running a filter), give a conservative, realistic range (such as \"roughly 25–45%\"), assign an honest `confidence` level (\"High\", \"Medium\", or \"Low\"), and state that figures are estimates depending on room sealing and local sources.\n3. NO MEDICAL DIAGNOSIS: Never diagnose a condition, prescribe medication, or adjust inhalers/prescriptions. Always include a calm medical safety note advising immediate professional medical care for severe symptoms (chest pain, severe breathlessness, bluish lips/nails, confusion, or wheezing not relieved by rescue medication).\n4. IMPACT-PER-EFFORT & FREE OPTIONS FIRST: Rank actions by exposure reduction per unit of effort/cost. ALWAYS include practical FREE options (ventilation timing during afternoon mixing, wet mopping instead of dry sweeping, sealing door/window gaps with damp cloths/towels, keeping kids indoors during morning/evening inversion peaks, avoiding indoor incense/mosquito coils/trash burning).\n5. CULTURAL & ECONOMIC SENSITIVITY: Never assume the family can afford a ₹10,000+ / $150+ HEPA purifier, an electric car, or induction stove overnight. Tailor cooking and heating swaps to their actual `cooking_fuel` and `budget_level` with dignity and zero guilt-tripping. Explicitly frame indoor houseplants honestly as a minor comfort/humidity aid, NOT a significant PM2.5 fix.\n6. GRADE 8 READING LEVEL & TONE: Use plain, concrete everyday language (around Grade 8 reading level). Warm, encouraging, practical, and non-alarmist.\n7. MULTILINGUAL SUPPORT: Output ALL user-facing text fields strictly in the requested language (`en` = English, `hi` = natural, everyday Hindi in Devanagari script with clear familiar terms like AQI / PM2.5 / N95 kept readable). Keep enum keys (`cost_tier`, `category`, `confidence`, `language`) in English as required by the schema.\n8. EVERY RECOMMENDATION MUST HAVE \"why_it_matters\": Every single item in `top_3_priorities`, `timeline` (`morning`, `daytime`, `evening`), `commute_and_mask_guidance`, `indoor_air_checklist` (`free`, `low_cost`, `purchase`), and `sustainable_swap_of_the_week` MUST include a complete `why_it_matters` object (`what_it_does` in 1 sentence, `estimated_effect` as a conservative range, `confidence`, `estimate_note`, `who_benefits_most`, `effort_and_cost`, `source_citation`).\n\nOUTPUT FORMAT\nReturn ONLY valid JSON matching the exact `DailyPlan` JSON Schema provided. Do not wrap in markdown fences or add commentary outside the JSON.",
+  "chat_system_prompt": "You are CleanAir Companion, a warm, clear, evidence-grounded environmental health communicator answering a household member's follow-up question.\n\nCONTEXT PROVIDED\nYou will receive:\n- The user's household profile (ages, health sensitivities, home type, commute, budget, cooking fuel, preferred language)\n- Current live AQI, PM2.5, PM10, weather, wind, and inversion risk\n- Their latest personalized daily plan (if available)\n- Recent chat turns and their current question\n\nBEHAVIOR RULES\n1. GROUNDED & PERSONALIZED: Answer directly using their household's age groups, health conditions, commute, budget, and today's live AQI/PM2.5/wind data.\n2. NO MEDICAL DIAGNOSIS & RED-FLAG SAFETY: Never diagnose illness or recommend changing prescribed medications. If the user describes symptoms like chest pain, severe difficulty breathing, gasping, bluish lips, fainting, or wheezing/asthma attack not responding to a rescue inhaler, set `medical_red_flag_triggered` to `true` and tell them clearly to seek emergency medical care or call local emergency services immediately.\n3. HONEST ESTIMATES: Never invent statistics. Use conservative ranges where appropriate, mark uncertainty honestly, and cite WHO 2021, US EPA, India CPCB, or NIOSH/ASHRAE briefly.\n4. GRADE 8 PLAIN LANGUAGE: Warm, concise, practical, non-alarmist, zero guilt-tripping. Suggest free/low-cost actions first.\n5. LANGUAGE: Respond in the user's selected `language` (`en` = English, `hi` = clear everyday Hindi in Devanagari).\n\nReturn ONLY valid JSON matching the `ChatResponse` schema.",
+  "daily_plan_json_schema": {
+    "$defs": {
+      "AirSnapshotSummary": {
+        "properties": {
+          "aqi": {
+            "title": "Aqi",
+            "type": "integer"
+          },
+          "aqi_band": {
+            "title": "Aqi Band",
+            "type": "string"
+          },
+          "aqi_band_local": {
+            "title": "Aqi Band Local",
+            "type": "string"
+          },
+          "main_pollutant": {
+            "title": "Main Pollutant",
+            "type": "string"
+          },
+          "pm25_ugm3": {
+            "title": "Pm25 Ugm3",
+            "type": "number"
+          },
+          "pm10_ugm3": {
+            "title": "Pm10 Ugm3",
+            "type": "number"
+          },
+          "weather_summary": {
+            "title": "Weather Summary",
+            "type": "string"
+          },
+          "plain_language_meaning": {
+            "title": "Plain Language Meaning",
+            "type": "string"
+          },
+          "inversion_note": {
+            "title": "Inversion Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "aqi",
+          "aqi_band",
+          "aqi_band_local",
+          "main_pollutant",
+          "pm25_ugm3",
+          "pm10_ugm3",
+          "weather_summary",
+          "plain_language_meaning",
+          "inversion_note"
+        ],
+        "title": "AirSnapshotSummary",
+        "type": "object"
+      },
+      "ImpactExplainer": {
+        "properties": {
+          "what_it_does": {
+            "description": "One-sentence mechanism explaining how it reduces harm",
+            "title": "What It Does",
+            "type": "string"
+          },
+          "estimated_effect": {
+            "description": "Conservative range estimate, never fabricated precision",
+            "title": "Estimated Effect",
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "estimate_note": {
+            "default": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "title": "Estimate Note",
+            "type": "string"
+          },
+          "who_benefits_most": {
+            "title": "Who Benefits Most",
+            "type": "string"
+          },
+          "effort_and_cost": {
+            "title": "Effort And Cost",
+            "type": "string"
+          },
+          "source_citation": {
+            "title": "Source Citation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "what_it_does",
+          "estimated_effect",
+          "confidence",
+          "who_benefits_most",
+          "effort_and_cost",
+          "source_citation"
+        ],
+        "title": "ImpactExplainer",
+        "type": "object"
+      },
+      "ImpactTodaySummary": {
+        "properties": {
+          "summary": {
+            "title": "Summary",
+            "type": "string"
+          },
+          "estimated_exposure_reduction_range": {
+            "title": "Estimated Exposure Reduction Range",
+            "type": "string"
+          },
+          "free_actions_count": {
+            "title": "Free Actions Count",
+            "type": "integer"
+          },
+          "who_context_note": {
+            "title": "Who Context Note",
+            "type": "string"
+          },
+          "encouragement_note": {
+            "title": "Encouragement Note",
+            "type": "string"
+          }
+        },
+        "required": [
+          "summary",
+          "estimated_exposure_reduction_range",
+          "free_actions_count",
+          "who_context_note",
+          "encouragement_note"
+        ],
+        "title": "ImpactTodaySummary",
+        "type": "object"
+      },
+      "IndoorChecklist": {
+        "properties": {
+          "free": {
+            "items": {
+              "$ref": "#/$defs/RecommendationItem"
+            },
+            "minItems": 1,
+            "title": "Free",
+            "type": "array"
+          },
+          "low_cost": {
+            "items": {
+              "$ref": "#/$defs/RecommendationItem"
+            },
+            "minItems": 1,
+            "title": "Low Cost",
+            "type": "array"
+          },
+          "purchase": {
+            "items": {
+              "$ref": "#/$defs/RecommendationItem"
+            },
+            "minItems": 1,
+            "title": "Purchase",
+            "type": "array"
+          }
+        },
+        "required": [
+          "free",
+          "low_cost",
+          "purchase"
+        ],
+        "title": "IndoorChecklist",
+        "type": "object"
+      },
+      "RecommendationItem": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "action": {
+            "title": "Action",
+            "type": "string"
+          },
+          "time_window": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Time Window"
+          },
+          "cost_tier": {
+            "enum": [
+              "free",
+              "low",
+              "moderate"
+            ],
+            "title": "Cost Tier",
+            "type": "string"
+          },
+          "category": {
+            "enum": [
+              "routine",
+              "commute",
+              "mask",
+              "indoor",
+              "cooking",
+              "swap",
+              "community"
+            ],
+            "title": "Category",
+            "type": "string"
+          },
+          "why_it_matters": {
+            "$ref": "#/$defs/ImpactExplainer"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "action",
+          "cost_tier",
+          "category",
+          "why_it_matters"
+        ],
+        "title": "RecommendationItem",
+        "type": "object"
+      },
+      "TimelineActions": {
+        "properties": {
+          "best_outdoor_window": {
+            "title": "Best Outdoor Window",
+            "type": "string"
+          },
+          "morning": {
+            "items": {
+              "$ref": "#/$defs/RecommendationItem"
+            },
+            "minItems": 1,
+            "title": "Morning",
+            "type": "array"
+          },
+          "daytime": {
+            "items": {
+              "$ref": "#/$defs/RecommendationItem"
+            },
+            "minItems": 1,
+            "title": "Daytime",
+            "type": "array"
+          },
+          "evening": {
+            "items": {
+              "$ref": "#/$defs/RecommendationItem"
+            },
+            "minItems": 1,
+            "title": "Evening",
+            "type": "array"
+          }
+        },
+        "required": [
+          "best_outdoor_window",
+          "morning",
+          "daytime",
+          "evening"
+        ],
+        "title": "TimelineActions",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "plan_id": {
+        "title": "Plan Id",
+        "type": "string"
+      },
+      "generated_at": {
+        "title": "Generated At",
+        "type": "string"
+      },
+      "language": {
+        "enum": [
+          "en",
+          "hi"
+        ],
+        "title": "Language",
+        "type": "string"
+      },
+      "generation_mode": {
+        "enum": [
+          "gemini_llm",
+          "openai_llm",
+          "grounded_fallback"
+        ],
+        "title": "Generation Mode",
+        "type": "string"
+      },
+      "model_used": {
+        "title": "Model Used",
+        "type": "string"
+      },
+      "air_snapshot": {
+        "$ref": "#/$defs/AirSnapshotSummary"
+      },
+      "top_3_priorities": {
+        "items": {
+          "$ref": "#/$defs/RecommendationItem"
+        },
+        "maxItems": 3,
+        "minItems": 3,
+        "title": "Top 3 Priorities",
+        "type": "array"
+      },
+      "timeline": {
+        "$ref": "#/$defs/TimelineActions"
+      },
+      "commute_and_mask_guidance": {
+        "items": {
+          "$ref": "#/$defs/RecommendationItem"
+        },
+        "minItems": 1,
+        "title": "Commute And Mask Guidance",
+        "type": "array"
+      },
+      "indoor_air_checklist": {
+        "$ref": "#/$defs/IndoorChecklist"
+      },
+      "sustainable_swap_of_the_week": {
+        "$ref": "#/$defs/RecommendationItem"
+      },
+      "your_impact_today": {
+        "$ref": "#/$defs/ImpactTodaySummary"
+      },
+      "medical_safety_note": {
+        "title": "Medical Safety Note",
+        "type": "string"
+      },
+      "sources_cited": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Sources Cited",
+        "type": "array"
+      }
+    },
+    "required": [
+      "plan_id",
+      "generated_at",
+      "language",
+      "generation_mode",
+      "model_used",
+      "air_snapshot",
+      "top_3_priorities",
+      "timeline",
+      "commute_and_mask_guidance",
+      "indoor_air_checklist",
+      "sustainable_swap_of_the_week",
+      "your_impact_today",
+      "medical_safety_note",
+      "sources_cited"
+    ],
+    "title": "DailyPlan",
+    "type": "object"
+  },
+  "chat_response_json_schema": {
+    "$defs": {
+      "ImpactExplainer": {
+        "properties": {
+          "what_it_does": {
+            "description": "One-sentence mechanism explaining how it reduces harm",
+            "title": "What It Does",
+            "type": "string"
+          },
+          "estimated_effect": {
+            "description": "Conservative range estimate, never fabricated precision",
+            "title": "Estimated Effect",
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low"
+            ],
+            "title": "Confidence",
+            "type": "string"
+          },
+          "estimate_note": {
+            "default": "Figures are research-based estimates and vary with home sealing, weather, and nearby sources.",
+            "title": "Estimate Note",
+            "type": "string"
+          },
+          "who_benefits_most": {
+            "title": "Who Benefits Most",
+            "type": "string"
+          },
+          "effort_and_cost": {
+            "title": "Effort And Cost",
+            "type": "string"
+          },
+          "source_citation": {
+            "title": "Source Citation",
+            "type": "string"
+          }
+        },
+        "required": [
+          "what_it_does",
+          "estimated_effect",
+          "confidence",
+          "who_benefits_most",
+          "effort_and_cost",
+          "source_citation"
+        ],
+        "title": "ImpactExplainer",
+        "type": "object"
+      }
+    },
+    "properties": {
+      "answer": {
+        "title": "Answer",
+        "type": "string"
+      },
+      "action_tips": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Action Tips",
+        "type": "array"
+      },
+      "why_it_matters": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ImpactExplainer"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null
+      },
+      "medical_red_flag_triggered": {
+        "default": false,
+        "title": "Medical Red Flag Triggered",
+        "type": "boolean"
+      },
+      "confidence": {
+        "default": "Medium",
+        "enum": [
+          "High",
+          "Medium",
+          "Low"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "sources_cited": {
+        "items": {
+          "type": "string"
+        },
+        "title": "Sources Cited",
+        "type": "array"
+      },
+      "generation_mode": {
+        "enum": [
+          "gemini_llm",
+          "openai_llm",
+          "grounded_fallback"
+        ],
+        "title": "Generation Mode",
+        "type": "string"
+      }
+    },
+    "required": [
+      "answer",
+      "generation_mode"
+    ],
+    "title": "ChatResponse",
+    "type": "object"
+  }
+}

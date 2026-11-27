@@ -1,0 +1,10 @@
+{
+  "name": "CleanAir Companion",
+  "short_name": "CleanAir",
+  "description": "Personalized winter smog and urban air quality daily action guide for households and communities.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": []
+}

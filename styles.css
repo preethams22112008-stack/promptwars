@@ -1,0 +1,105 @@
+/* Accessible mobile-first layout & color-blind-safe AQI tokens (works even without CDN) */
+:root {
+  --bg-page: #f4f7f8;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --brand: #0f766e;
+  --brand-dark: #115e59;
+  --border-soft: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 16px;
+  font-weight: 700;
+  z-index: 50;
+  border-radius: 0 0 10px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Color-blind-safe Okabe-Ito inspired AQI states with distinct borders */
+.aqi-good {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 2px solid #059669;
+}
+
+.aqi-moderate {
+  background-color: #fffbeb;
+  color: #92400e;
+  border: 2px solid #d97706;
+}
+
+.aqi-usg {
+  background-color: #fff7ed;
+  color: #9a3412;
+  border: 2px dashed #ea580c;
+}
+
+.aqi-unhealthy {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border: 2px solid #dc2626;
+}
+
+.aqi-very_unhealthy {
+  background-color: #f5f3ff;
+  color: #5b21b6;
+  border: 3px double #7c3aed;
+}
+
+.aqi-hazardous {
+  background-color: #fff1f2;
+  color: #881337;
+  border: 3px dashed #be123c;
+}
+
+.card-surface {
+  background: var(--bg-card);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
